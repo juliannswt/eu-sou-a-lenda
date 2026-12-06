@@ -83,6 +83,14 @@ region = Rect2(0, 144, 16, 16)
 atlas = ExtResource("1_3vyb7")
 region = Rect2(16, 144, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_jc3p3"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(16, 160, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hax0n"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(0, 160, 16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_a38lo"]
 atlas = ExtResource("1_3vyb7")
 region = Rect2(0, 176, 16, 16)
@@ -241,10 +249,16 @@ animations = [{
 "name": &"shoot_left",
 "speed": 10.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jc3p3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hax0n")
+}],
 "loop": true,
 "name": &"shoot_right",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -323,7 +337,7 @@ script = ExtResource("1_g2els")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1959979117]
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_jc3p3")
-animation = &"idle_down"
+animation = &"shoot_right"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=308814813]
 shape = SubResource("CircleShape2D_hax0n")
