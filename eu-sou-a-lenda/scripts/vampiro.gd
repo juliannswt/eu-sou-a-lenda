@@ -24,7 +24,7 @@ func _physics_process(delta):
 		ultimaDirecao = "right" if direcao.x > 0 else "left"
 	else:
 		ultimaDirecao = "down" if direcao.y > 0 else "up"
-	if distancia <= distanciaAtaque:
+	if distancia <= distanciaAtaque and podeAtacar():
 		velocity = Vector2.ZERO
 		if tempoAtaque <= 0:
 			var nomeAnimacao = "attack_" + ultimaDirecao
@@ -39,3 +39,9 @@ func _physics_process(delta):
 	if sprite.sprite_frames.has_animation(nomeAnimacao):
 		sprite.play(nomeAnimacao)
 	move_and_slide()
+
+func podeAtacar():
+	var consulta = PhysicsRayQueryParameters2D.create(global_position, jogador.global_position)
+	consulta.exclude = [get_rid(), jogador.get_rid()]
+	var resultado = get_world_2d().direct_space_state.intersect_ray(consulta)
+	return resultado.is_empty() or not (resultado.collider is StaticBody2D)

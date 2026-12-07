@@ -16,6 +16,9 @@ func _ready():
 		totalVampiros += 1
 		inimigo.tree_exited.connect(registrarEliminacao)
 	atualizarContador()
+	jogador.disparou.connect(reproduzirTiro)
+	jogador.sofreuDano.connect(reproduzirDano)
+	$"../MusicaAmbiente".finished.connect(repetirAmbiente)
 	$"../Interface/TelaVitoria/Painel/BotaoNovamente".pressed.connect(reiniciar)
 	$"../Interface/TelaPausa/Painel/BotaoContinuar".pressed.connect(alternarPausa)
 	$"../Interface/TelaPausa/Painel/BotaoReiniciar".pressed.connect(reiniciar)
@@ -43,9 +46,17 @@ func registrarEliminacao():
 func atualizarContador():
 	contador.text = "VAMPIROS: %d/%d" % [vampirosEliminados, totalVampiros]
 	contadorFinal.text = "VAMPIROS ELIMINADOS: %d/%d" % [vampirosEliminados, totalVampiros]
+func reproduzirTiro():
+	$"../SomTiro".play()
+func reproduzirDano():
+	$"../SomDano".play()
+func repetirAmbiente():
+	if not terminou:
+		$"../MusicaAmbiente".play()
 func mostrarVitoria():
 	terminou = true
 	telaVitoria.show()
+	$"../SomVitoria".play()
 	$"../Interface/TelaVitoria/Painel/BotaoNovamente".grab_focus()
 	get_tree().paused = true
 func reiniciar():

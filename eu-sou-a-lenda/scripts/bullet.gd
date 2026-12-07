@@ -1,4 +1,3 @@
-
 extends Area2D
 @export var velocidade: float = 450.0
 var direcao: Vector2 = Vector2.ZERO
@@ -15,4 +14,6 @@ func _draw():
 func aoAtingir(corpo):
 	if corpo.is_in_group("inimigos"):
 		corpo.queue_free()
+		queue_free()
+	elif corpo is StaticBody2D:
 		queue_free()

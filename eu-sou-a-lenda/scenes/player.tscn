@@ -342,3 +342,12 @@ animation = &"death"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=308814813]
 shape = SubResource("CapsuleShape2D_g2els")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 4.0
+zoom = Vector2(0.9, 0.9)
+limit_left = -416
+limit_top = -384
+limit_right = 1936
+limit_bottom = 1216

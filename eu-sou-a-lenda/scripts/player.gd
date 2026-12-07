@@ -1,4 +1,6 @@
 extends CharacterBody2D
+signal disparou
+signal sofreuDano
 @export var velocidade: float = 100.0
 @export var vidaMaxima: int = 100
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -8,6 +10,7 @@ var vida: int = 100
 var cenaProjetil = preload("res://scenes/bullet.tscn")
 func _ready():
 	vida = vidaMaxima
+	sprite.play("idle_down")
 	atualizarInterface()
 func _physics_process(delta):
 	if vida <= 0:
@@ -44,15 +47,17 @@ func atirar():
 	var projetil = cenaProjetil.instantiate()
 	projetil.direcao = direcao
 	get_parent().add_child(projetil)
-	projetil.global_position = global_position + direcao * 16
+	projetil.global_position = global_position + direcao * 32
 	var nomeAnimacao = "shoot_" + ultimaDirecao
 	if sprite.sprite_frames.has_animation(nomeAnimacao):
 		sprite.play(nomeAnimacao)
 	tempoDisparo = 0.2
+	disparou.emit()
 func receberDano(valor):
 	if vida <= 0:
 		return
 	vida = max(vida - valor, 0)
+	sofreuDano.emit()
 	atualizarInterface()
 	if vida <= 0:
 		morrer()
