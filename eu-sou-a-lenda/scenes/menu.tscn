@@ -1,0 +1,172 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://assets/ui/panels/panel_medium.png" id="2_painel"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/button_blood_normal.png" id="3_normal"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/button_blood_hover.png" id="4_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/button_blood_pressed.png" id="5_pressed"]
+[ext_resource type="Texture2D" path="res://assets/environment/buildings/gas_mart.png" id="6_loja"]
+[ext_resource type="Texture2D" path="res://assets/environment/buildings/canopy_roof.png" id="7_teto"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Fundo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.10, 0.11, 1)
+
+[node name="LojaPosto" type="Sprite2D" parent="."]
+modulate = Color(0.38, 0.41, 0.41, 1)
+position = Vector2(160, 195)
+scale = Vector2(4, 4)
+texture = ExtResource("6_loja")
+
+[node name="CoberturaPosto" type="Sprite2D" parent="."]
+modulate = Color(0.30, 0.33, 0.32, 1)
+position = Vector2(1000, 370)
+scale = Vector2(4, 4)
+texture = ExtResource("7_teto")
+
+[node name="Sombra" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0.018, 0.018, 0.54)
+
+[node name="Painel" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -284.0
+offset_top = -205.0
+offset_right = 284.0
+offset_bottom = 205.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_painel")
+patch_margin_left = 24
+patch_margin_top = 24
+patch_margin_right = 24
+patch_margin_bottom = 24
+
+[node name="Titulo" type="Label" parent="Painel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -255.0
+offset_top = -135.0
+offset_right = 255.0
+offset_bottom = -73.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.70, 0.10, 0.09, 1)
+theme_override_font_sizes/font_size = 43
+text = "EU SOU A LENDA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="Painel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -245.0
+offset_top = -72.0
+offset_right = 245.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.61, 0.48, 0.43, 1)
+theme_override_font_sizes/font_size = 18
+text = "UMA NOITE. UMA CIDADE. SOBREVIVA."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BotaoJogar" type="TextureButton" parent="Painel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = 5.0
+offset_right = 100.0
+offset_bottom = 77.0
+grow_horizontal = 2
+grow_vertical = 2
+ignore_texture_size = true
+stretch_mode = 0
+texture_normal = ExtResource("3_normal")
+texture_hover = ExtResource("4_hover")
+texture_pressed = ExtResource("5_pressed")
+
+[node name="TextoBotao" type="Label" parent="Painel/BotaoJogar"]
+mouse_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.94, 0.88, 0.79, 1)
+theme_override_font_sizes/font_size = 21
+text = "JOGAR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BotaoSair" type="TextureButton" parent="Painel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = 92.0
+offset_right = 100.0
+offset_bottom = 164.0
+grow_horizontal = 2
+grow_vertical = 2
+ignore_texture_size = true
+stretch_mode = 0
+texture_normal = ExtResource("3_normal")
+texture_hover = ExtResource("4_hover")
+texture_pressed = ExtResource("5_pressed")
+
+[node name="TextoBotao" type="Label" parent="Painel/BotaoSair"]
+mouse_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.94, 0.88, 0.79, 1)
+theme_override_font_sizes/font_size = 21
+text = "SAIR"
+horizontal_alignment = 1
+vertical_alignment = 1
+

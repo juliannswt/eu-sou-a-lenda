@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="eu-sou-a-lenda"
-run/main_scene="uid://dfctwq8wh6j83"
+run/main_scene="res://scenes/menu.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
