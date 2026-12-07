@@ -1,4 +1,6 @@
 extends Node2D
+signal periodoMudou(periodo)
+signal diaMudou(dia)
 @export var duracaoCiclo: float = 150.0
 @export_range(0.0, 24.0, 0.5) var horaInicial: float = 17.0
 @onready var luzAmbiente: CanvasModulate = $LuzAmbiente
@@ -12,6 +14,7 @@ extends Node2D
 var jogador: Node2D
 var tempoAtual: float = 17.0
 var diaAtual: int = 1
+var periodoAtual: String = ""
 func _ready():
     jogador = get_parent().get_node_or_null("Player") as Node2D
     tempoAtual = horaInicial
@@ -19,9 +22,11 @@ func _ready():
 func _process(delta):
     if not get_tree().paused and duracaoCiclo > 0:
         var novaHora = tempoAtual + delta * 24.0 / duracaoCiclo
-        if novaHora >= 24.0:
-            diaAtual += int(novaHora / 24.0)
+        var diasPassados = int(novaHora / 24.0)
         tempoAtual = fposmod(novaHora, 24.0)
+        if diasPassados > 0:
+            diaAtual += diasPassados
+            diaMudou.emit(diaAtual)
     atualizarIluminacao()
 func atualizarIluminacao():
     luzAmbiente.color = corDoHorario(tempoAtual)
@@ -40,16 +45,17 @@ func atualizarIluminacao():
     luzJogador.enabled = noite > 0.01 and is_instance_valid(jogador)
     if is_instance_valid(jogador):
         luzJogador.global_position = jogador.global_position
-    var horas = int(tempoAtual)
-    var minutos = int((tempoAtual - horas) * 60.0)
-    var periodo = "NOITE"
+    var novoPeriodo = "NOITE"
     if tempoAtual >= 6.0 and tempoAtual < 9.0:
-        periodo = "AMANHECER"
+        novoPeriodo = "AMANHECER"
     elif tempoAtual >= 9.0 and tempoAtual < 17.0:
-        periodo = "DIA"
+        novoPeriodo = "DIA"
     elif tempoAtual >= 17.0 and tempoAtual < 20.0:
-        periodo = "ENTARDECER"
-    rotuloHorario.text = "DIA %02d  |  %02d:%02d  |  %s" % [diaAtual, horas, minutos, periodo]
+        novoPeriodo = "ENTARDECER"
+    if novoPeriodo != periodoAtual:
+        periodoAtual = novoPeriodo
+        periodoMudou.emit(periodoAtual)
+    rotuloHorario.text = "DIA %02d  |  %s" % [diaAtual, periodoAtual]
 func corDoHorario(hora: float) -> Color:
     var horarios = [0.0, 5.0, 7.0, 9.0, 17.0, 19.0, 21.0, 24.0]
     var cores = [Color("#3c4668"), Color("#3c4668"), Color("#998b88"), Color("#ffffff"), Color("#ffffff"), Color("#b58e7b"), Color("#515b7b"), Color("#3c4668")]

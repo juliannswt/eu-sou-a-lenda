@@ -6,8 +6,27 @@ extends CharacterBody2D
 var jogador: CharacterBody2D
 var ultimaDirecao: String = "down"
 var tempoAtaque: float = 0.0
+var velocidadeBase: float
+var danoBase: int
 func _ready():
 	jogador = get_tree().get_first_node_in_group("jogador")
+	velocidadeBase = velocidade
+	danoBase = dano
+	var iluminacao = get_parent().get_node_or_null("Iluminacao")
+	if iluminacao != null:
+		iluminacao.periodoMudou.connect(atualizarPeriodo)
+		atualizarPeriodo(iluminacao.periodoAtual)
+func atualizarPeriodo(periodo):
+	match periodo:
+		"NOITE":
+			velocidade = velocidadeBase * 1.45
+			dano = int(ceil(danoBase * 1.5))
+		"ENTARDECER":
+			velocidade = velocidadeBase * 1.15
+			dano = danoBase
+		_:
+			velocidade = velocidadeBase * 0.85
+			dano = danoBase
 func _physics_process(delta):
 	if jogador == null:
 		jogador = get_tree().get_first_node_in_group("jogador")
@@ -39,7 +58,6 @@ func _physics_process(delta):
 	if sprite.sprite_frames.has_animation(nomeAnimacao):
 		sprite.play(nomeAnimacao)
 	move_and_slide()
-
 func podeAtacar():
 	var consulta = PhysicsRayQueryParameters2D.create(global_position, jogador.global_position)
 	consulta.exclude = [get_rid(), jogador.get_rid()]

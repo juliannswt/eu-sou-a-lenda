@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/suprimento.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/environment/icons/single/canned_beans.png" id="2_imagem"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/light_glow.png" id="3_brilho"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ajuste"]
+radius = 18.0
+
+[node name="Suprimento" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="Brilho" type="Sprite2D" parent="."]
+scale = Vector2(1.2, 1.2)
+modulate = Color(1, 0.89, 0.44, 0.68)
+texture = ExtResource("3_brilho")
+
+[node name="Imagem" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = ExtResource("2_imagem")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ajuste")
