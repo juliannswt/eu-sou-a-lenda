@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://b2nkwnuawawnn" path="res://assets/environment/props/barricade_wood.png" id="10_2f3dj"]
 [ext_resource type="Script" uid="uid://cqshu4j3d6h4i" path="res://scripts/interface.gd" id="10_jkv2x"]
 [ext_resource type="Texture2D" uid="uid://cxq3d5diqhasc" path="res://assets/environment/props/price_sign.png" id="11_yq6so"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/canopy_pillar.png" id="12_pilar"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_og1vs"]
 texture = ExtResource("1_pm3ni")
@@ -179,6 +180,45 @@ cache/0/24/0/scale = 1.0
 
 [sub_resource type="FontVariation" id="FontVariation_dp3eg"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_LojaPosto"]
+size = Vector2(106, 76)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_IlhaBombas"]
+size = Vector2(44, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_Bomba1"]
+size = Vector2(13, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_Bomba2"]
+size = Vector2(13, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_CarroQueimado"]
+size = Vector2(43, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_Barricada"]
+size = Vector2(29, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_PlacaPosto"]
+size = Vector2(9, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_Superior"]
+size = Vector2(1296, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_Inferior"]
+size = Vector2(1296, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_Esquerdo"]
+size = Vector2(18, 896)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_Direito"]
+size = Vector2(18, 896)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_Pilar1"]
+size = Vector2(9, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_Pilar2"]
+size = Vector2(9, 12)
+
 [node name="Main" type="Node2D" unique_id=286211056]
 
 [node name="MarcasRua" type="TileMapLayer" parent="." unique_id=736214628]
@@ -196,6 +236,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("5_pm3ni")
 
 [node name="CoberturaPosto" type="Sprite2D" parent="Cenario" unique_id=1178394157]
+z_index = 2
 position = Vector2(660, 176)
 scale = Vector2(2, 2)
 texture = ExtResource("6_y6deb")
@@ -231,11 +272,97 @@ position = Vector2(957, 415)
 scale = Vector2(2, 2)
 texture = ExtResource("11_yq6so")
 
+[node name="CorpoSolido" type="StaticBody2D" parent="Cenario/LojaPosto"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/LojaPosto/CorpoSolido"]
+shape = SubResource("RectangleShape2D_LojaPosto")
+
+[node name="CorpoSolido" type="StaticBody2D" parent="Cenario/IlhaBombas"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/IlhaBombas/CorpoSolido"]
+shape = SubResource("RectangleShape2D_IlhaBombas")
+
+[node name="CorpoSolido" type="StaticBody2D" parent="Cenario/Bomba1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Bomba1/CorpoSolido"]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_Bomba1")
+
+[node name="CorpoSolido" type="StaticBody2D" parent="Cenario/Bomba2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Bomba2/CorpoSolido"]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_Bomba2")
+
+[node name="CorpoSolido" type="StaticBody2D" parent="Cenario/CarroQueimado"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/CarroQueimado/CorpoSolido"]
+shape = SubResource("RectangleShape2D_CarroQueimado")
+
+[node name="CorpoSolido" type="StaticBody2D" parent="Cenario/Barricada"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Barricada/CorpoSolido"]
+shape = SubResource("RectangleShape2D_Barricada")
+
+[node name="CorpoSolido" type="StaticBody2D" parent="Cenario/PlacaPosto"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/PlacaPosto/CorpoSolido"]
+position = Vector2(0, 18)
+shape = SubResource("RectangleShape2D_PlacaPosto")
+
+[node name="Pilar1" type="Sprite2D" parent="Cenario"]
+position = Vector2(591, 254)
+scale = Vector2(2, 2)
+texture = ExtResource("12_pilar")
+
+[node name="CorpoSolido" type="StaticBody2D" parent="Cenario/Pilar1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Pilar1/CorpoSolido"]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_Pilar1")
+
+[node name="Pilar2" type="Sprite2D" parent="Cenario"]
+position = Vector2(734, 254)
+scale = Vector2(2, 2)
+texture = ExtResource("12_pilar")
+
+[node name="CorpoSolido" type="StaticBody2D" parent="Cenario/Pilar2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Pilar2/CorpoSolido"]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_Pilar2")
+
+[node name="Limites" type="Node2D" parent="."]
+
+[node name="LimiteSuperior" type="StaticBody2D" parent="Limites"]
+position = Vector2(608, -184)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites/LimiteSuperior"]
+shape = SubResource("RectangleShape2D_Superior")
+
+[node name="LimiteInferior" type="StaticBody2D" parent="Limites"]
+position = Vector2(608, 680)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites/LimiteInferior"]
+shape = SubResource("RectangleShape2D_Inferior")
+
+[node name="LimiteEsquerdo" type="StaticBody2D" parent="Limites"]
+position = Vector2(-24, 248)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites/LimiteEsquerdo"]
+shape = SubResource("RectangleShape2D_Esquerdo")
+
+[node name="LimiteDireito" type="StaticBody2D" parent="Limites"]
+position = Vector2(1240, 248)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites/LimiteDireito"]
+shape = SubResource("RectangleShape2D_Direito")
+
 [node name="Player" parent="." unique_id=77669310 instance=ExtResource("1_o5qli")]
 position = Vector2(148, 303)
 
 [node name="Vampiro" parent="." unique_id=556008145 instance=ExtResource("2_0wfyh")]
-position = Vector2(-864, 147)
+position = Vector2(1060, 385)
 
 [node name="Vampiro2" parent="." unique_id=1434521570 instance=ExtResource("2_0wfyh")]
 position = Vector2(1111, 554)
@@ -244,10 +371,9 @@ position = Vector2(1111, 554)
 position = Vector2(777, 92)
 
 [node name="Interface" type="CanvasLayer" parent="." unique_id=2075403299]
-visible = false
 script = ExtResource("10_jkv2x")
 
-[node name="BarraVida" type="TextureProgressBar" parent="Interface" unique_id=1765790066 groups=["interface"]]
+[node name="BarraVida" type="TextureProgressBar" parent="Interface" unique_id=1765790066]
 offset_left = 20.0
 offset_top = 20.0
 offset_right = 220.0
