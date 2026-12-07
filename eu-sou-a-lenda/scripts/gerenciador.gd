@@ -7,26 +7,16 @@ extends Node
 @onready var telaPausa = $"../Interface/TelaPausa"
 @onready var contador = $"../Interface/ContadorVampiros"
 @onready var contadorFinal = $"../Interface/TelaVitoria/Painel/Contador"
-@onready var objetivo = $"../Interface/Objetivo"
-@onready var tituloVitoria = $"../Interface/TelaVitoria/Painel/Titulo"
 @onready var subtituloVitoria = $"../Interface/TelaVitoria/Painel/Subtitulo"
-@onready var textoBotaoVitoria = $"../Interface/TelaVitoria/Painel/BotaoNovamente/TextoBotao"
 
 var cenaVampiro = preload("res://scenes/vampiro.tscn")
 var vampirosEliminados: int = 0
-var suprimentos: int = 0
-var totalSuprimentos: int = 1
-var diaVitoria: int = 3
 var tempoReforco: float = 0.0
 var proximoPonto: int = 0
 var terminou: bool = false
 var pontosAparecimento = [
-	Vector2(-300, -150),
-	Vector2(1680, -150),
-	Vector2(1670, 1010),
-	Vector2(-310, 1010),
-	Vector2(620, 1070),
-	Vector2(1100, -230)
+	Vector2(-300, -150), Vector2(1680, -150), Vector2(1670, 1010),
+	Vector2(-310, 1010), Vector2(620, 1070), Vector2(1100, -230)
 ]
 
 func _ready():
@@ -37,11 +27,10 @@ func _ready():
 	for inimigo in get_tree().get_nodes_in_group("inimigos"):
 		inimigo.tree_exited.connect(registrarEliminacao)
 	atualizarContador()
-	atualizarObjetivo()
 	iluminacao.periodoMudou.connect(atualizarPeriodo)
 	iluminacao.diaMudou.connect(atualizarDia)
-	jogador.disparou.connect(reproduzirTiro)
-	jogador.sofreuDano.connect(reproduzirDano)
+	jogador.disparou.connect($"../SomTiro".play)
+	jogador.sofreuDano.connect($"../SomDano".play)
 	$"../MusicaAmbiente".finished.connect(repetirAmbiente)
 	$"../Interface/TelaVitoria/Painel/BotaoNovamente".pressed.connect(reiniciar)
 	$"../Interface/TelaPausa/Painel/BotaoContinuar".pressed.connect(alternarPausa)
@@ -56,13 +45,11 @@ func _process(delta):
 		if tempoReforco >= 20.0:
 			tempoReforco = 0.0
 			chamarReforco()
-	verificarVitoria()
 
 func _input(event):
-	if event.is_action_pressed("ui_cancel") and not event.is_echo():
-		if not terminou and not telaDerrota.visible:
-			alternarPausa()
-			get_viewport().set_input_as_handled()
+	if event.is_action_pressed("ui_cancel") and not event.is_echo() and not terminou and not telaDerrota.visible:
+		alternarPausa()
+		get_viewport().set_input_as_handled()
 
 func alternarPausa():
 	if terminou or telaDerrota.visible:
@@ -74,37 +61,23 @@ func alternarPausa():
 		$"../Interface/TelaPausa/Painel/BotaoContinuar".grab_focus()
 
 func registrarEliminacao():
-	if not is_inside_tree() or terminou:
+	if terminou or not is_inside_tree():
 		return
 	vampirosEliminados += 1
 	atualizarContador()
 
 func coletarSuprimento():
-	if terminou or suprimentos >= totalSuprimentos:
-		return
-	suprimentos += 1
-	atualizarObjetivo()
-	mostrarVitoria("coleta")
+	if not terminou and jogador.vida > 0:
+		mostrarVitoria("coleta")
 
 func atualizarContador():
 	contador.text = "AMEAÇAS ELIMINADAS: %d" % vampirosEliminados
-	contadorFinal.text = "SUPRIMENTO: %d/%d  |  AMEAÇAS: %d" % [suprimentos, totalSuprimentos, vampirosEliminados]
-
-func atualizarObjetivo():
-	objetivo.text = "COLETE O ITEM-CHAVE OU SOBREVIVA 3 DIAS"
-	atualizarContador()
 
 func atualizarPeriodo(_periodo):
 	tempoReforco = 0.0
-	verificarVitoria()
 
 func atualizarDia(_dia):
-	verificarVitoria()
-
-func verificarVitoria():
-	if terminou or jogador.vida <= 0:
-		return
-	if iluminacao.diaAtual >= diaVitoria:
+	if iluminacao.diaAtual >= 3 and jogador.vida > 0 and not terminou:
 		mostrarVitoria("sobreviveu")
 
 func chamarReforco():
@@ -122,34 +95,20 @@ func chamarReforco():
 		proximoPonto = (indice + 1) % pontosAparecimento.size()
 		return
 
-func reproduzirTiro():
-	$"../SomTiro".play()
-
-func reproduzirDano():
-	$"../SomDano".play()
-
 func repetirAmbiente():
 	if not terminou:
 		$"../MusicaAmbiente".play()
 
 func mostrarVitoria(motivo: String):
+	if terminou:
+		return
 	terminou = true
-	atualizarContador()
-	if motivo == "coleta":
-		tituloVitoria.text = "FASE CONCLUIDA"
-		subtituloVitoria.text = "ITEM-CHAVE ENCONTRADO\nPróxima fase desbloqueada."
-		contadorFinal.text = "AMEAÇAS ELIMINADAS: %d" % vampirosEliminados
-	else:
-		tituloVitoria.text = "FASE CONCLUIDA"
-		subtituloVitoria.text = "TRÊS DIAS SOBREVIVIDOS\nPróxima fase desbloqueada."
-		contadorFinal.text = "AMEAÇAS ELIMINADAS: %d" % vampirosEliminados
-	textoBotaoVitoria.text = "JOGAR NOVAMENTE"
-	objetivo.hide()
+	subtituloVitoria.text = "ITEM-CHAVE ENCONTRADO\nPróxima fase desbloqueada." if motivo == "coleta" else "TRÊS DIAS SOBREVIVIDOS\nPróxima fase desbloqueada."
+	contadorFinal.text = "AMEAÇAS ELIMINADAS: %d" % vampirosEliminados
+	$"../Interface/Objetivo".hide()
 	contador.hide()
 	$"../Interface/BarraVida".hide()
-	var relogio = iluminacao.get_node_or_null("Relogio")
-	if relogio != null:
-		relogio.hide()
+	iluminacao.get_node("Relogio").hide()
 	telaVitoria.show()
 	$"../SomVitoria".play()
 	$"../Interface/TelaVitoria/Painel/BotaoNovamente".grab_focus()

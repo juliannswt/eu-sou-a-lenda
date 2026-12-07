@@ -12,7 +12,6 @@ signal sofreuDano
 var ultimaDirecao: String = "down"
 var tempoDisparo: float = 0.0
 var tempoInvulneravel: float = 0.0
-var tempoPiscarDano: float = 0.0
 var intensidadeTremor: float = 0.0
 var vida: int = 100
 var cenaProjetil = preload("res://scenes/bullet.tscn")
@@ -25,41 +24,32 @@ func _ready():
 func _physics_process(delta):
 	if vida <= 0:
 		return
+	
+	tempoDisparo = max(tempoDisparo - delta, 0.0)
+	tempoInvulneravel = max(tempoInvulneravel - delta, 0.0)
+	var piscar = tempoInvulneravel > 0.2 and int(tempoInvulneravel * 16) % 2 == 0
+	sprite.modulate = Color(1.0, 0.45, 0.45) if piscar else Color.WHITE
 
-	if tempoDisparo > 0:
-		tempoDisparo -= delta
-	if tempoInvulneravel > 0:
-		tempoInvulneravel -= delta
-	if tempoPiscarDano > 0:
-		tempoPiscarDano -= delta
-		atualizarVisualDano()
-	else:
-		sprite.modulate = Color(1, 1, 1, 1)
+	intensidadeTremor = max(intensidadeTremor - delta * 20.0, 0.0)
 	if intensidadeTremor > 0:
-		intensidadeTremor = max(intensidadeTremor - delta * 20.0, 0.0)
 		camera.offset = Vector2(randf_range(-intensidadeTremor, intensidadeTremor), randf_range(-intensidadeTremor, intensidadeTremor))
 	else:
 		camera.offset = camera.offset.lerp(Vector2.ZERO, min(delta * 16.0, 1.0))
 
 	var direcao = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	var correndo = Input.is_key_pressed(KEY_SHIFT) and direcao != Vector2.ZERO
-	var velocidadeAtual = velocidadeCorrida if correndo else velocidade
+	velocity = direcao * (velocidadeCorrida if correndo else velocidade)
 	sprite.speed_scale = 1.45 if correndo else 1.0
+
 	if direcao != Vector2.ZERO:
-		velocity = direcao.normalized() * velocidadeAtual
 		if abs(direcao.x) > abs(direcao.y):
 			ultimaDirecao = "right" if direcao.x > 0 else "left"
 		else:
 			ultimaDirecao = "down" if direcao.y > 0 else "up"
-		if tempoDisparo <= 0 and tempoPiscarDano <= 0:
-			sprite.play("walk_" + ultimaDirecao)
-	else:
-		velocity = Vector2.ZERO
-		if tempoDisparo <= 0 and tempoPiscarDano <= 0:
-			sprite.play("idle_" + ultimaDirecao)
+	if tempoDisparo <= 0 and tempoInvulneravel <= 0.2:
+		sprite.play(("walk_" if direcao != Vector2.ZERO else "idle_") + ultimaDirecao)
 
 	move_and_slide()
-
 	if Input.is_action_just_pressed("ui_accept") and tempoDisparo <= 0:
 		atirar()
 
@@ -78,9 +68,9 @@ func atirar():
 	projetil.direcao = direcao
 	get_parent().add_child(projetil)
 	projetil.global_position = global_position + direcao * 32
-	var nomeAnimacao = "shoot_" + ultimaDirecao
-	if sprite.sprite_frames.has_animation(nomeAnimacao):
-		sprite.play(nomeAnimacao)
+	var animacao = "shoot_" + ultimaDirecao
+	if sprite.sprite_frames.has_animation(animacao):
+		sprite.play(animacao)
 	tempoDisparo = 0.18
 	disparou.emit()
 
@@ -89,7 +79,6 @@ func receberDano(valor):
 		return
 	vida = max(vida - valor, 0)
 	tempoInvulneravel = 0.55
-	tempoPiscarDano = 0.35
 	intensidadeTremor = 6.0
 	if sprite.sprite_frames.has_animation("hurt"):
 		sprite.play("hurt")
@@ -97,13 +86,6 @@ func receberDano(valor):
 	atualizarInterface()
 	if vida <= 0:
 		morrer()
-
-func atualizarVisualDano():
-	var pulso = sin((0.35 - tempoPiscarDano) * 45.0)
-	if pulso > 0:
-		sprite.modulate = Color(1.0, 0.45, 0.45, 1.0)
-	else:
-		sprite.modulate = Color(1.0, 1.0, 1.0, 1.0)
 
 func atualizarInterface():
 	get_tree().call_group("interface", "atualizarVida", vida)

@@ -737,7 +737,7 @@ position = Vector2(1952, 416)
 shape = SubResource("RectangleShape2D_Direito")
 
 [node name="Player" parent="." unique_id=77669310 instance=ExtResource("1_o5qli")]
-position = Vector2(48, 620)
+position = Vector2(170, 809)
 
 [node name="Vampiro" parent="." unique_id=556008145 instance=ExtResource("2_0wfyh")]
 position = Vector2(1050, 410)
@@ -758,7 +758,7 @@ position = Vector2(905, -40)
 position = Vector2(815, 820)
 
 [node name="Vampiro7" parent="." unique_id=42148963 instance=ExtResource("2_0wfyh")]
-position = Vector2(335, 740)
+position = Vector2(690, 687)
 
 [node name="Vampiro8" parent="." unique_id=880895591 instance=ExtResource("2_0wfyh")]
 position = Vector2(22, 530)
