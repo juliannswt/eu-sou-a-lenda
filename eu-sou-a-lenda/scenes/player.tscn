@@ -162,7 +162,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qlg0r")
 }],
-"loop": true,
+"loop": false,
 "name": &"death",
 "speed": 6.0
 }, {
@@ -328,16 +328,17 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_hax0n"]
-radius = 33.47
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g2els"]
+radius = 15.0
+height = 50.0
 
-[node name="Player" type="CharacterBody2D" unique_id=77669310]
+[node name="Player" type="CharacterBody2D" unique_id=77669310 groups=["jogador"]]
 script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1959979117]
-scale = Vector2(4, 4)
+scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_jc3p3")
-animation = &"shoot_right"
+animation = &"death"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=308814813]
-shape = SubResource("CircleShape2D_hax0n")
+shape = SubResource("CapsuleShape2D_g2els")

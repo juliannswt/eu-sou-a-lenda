@@ -1,0 +1,41 @@
+extends CharacterBody2D
+@export var velocidade: float = 45.0
+@export var distanciaAtaque: float = 48.0
+@export var dano: int = 10
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+var jogador: CharacterBody2D
+var ultimaDirecao: String = "down"
+var tempoAtaque: float = 0.0
+func _ready():
+	jogador = get_tree().get_first_node_in_group("jogador")
+func _physics_process(delta):
+	if jogador == null:
+		jogador = get_tree().get_first_node_in_group("jogador")
+		return
+	if jogador.vida <= 0:
+		velocity = Vector2.ZERO
+		return
+	if tempoAtaque > 0:
+		tempoAtaque -= delta
+	var diferenca = jogador.global_position - global_position
+	var distancia = diferenca.length()
+	var direcao = diferenca.normalized()
+	if abs(direcao.x) > abs(direcao.y):
+		ultimaDirecao = "right" if direcao.x > 0 else "left"
+	else:
+		ultimaDirecao = "down" if direcao.y > 0 else "up"
+	if distancia <= distanciaAtaque:
+		velocity = Vector2.ZERO
+		if tempoAtaque <= 0:
+			var nomeAnimacao = "attack_" + ultimaDirecao
+			if sprite.sprite_frames.has_animation(nomeAnimacao):
+				sprite.play(nomeAnimacao)
+			jogador.receberDano(dano)
+			tempoAtaque = 1.0
+		move_and_slide()
+		return
+	velocity = direcao * velocidade
+	var nomeAnimacao = "walk_" + ultimaDirecao
+	if sprite.sprite_frames.has_animation(nomeAnimacao):
+		sprite.play(nomeAnimacao)
+	move_and_slide()
